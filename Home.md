@@ -1,3 +1,4 @@
 Welcome to the myrestaurant wiki!
 
-This wiki walks through some tips to personalise the webpage and shows how some coded functionalities work.
+This wiki walks through some coded functionalities. 
+You can find some tips to personalise the webpage.
