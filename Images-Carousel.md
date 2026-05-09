@@ -23,6 +23,15 @@ The image carousel works using the following files:
 > The carousel actually starts displaying the 2nd image (img1). 
 
 ### index.php
+We refer to the CSS file in the \<head\> block: 
+```
+<link rel="stylesheet" href="styles/main.css" />
+```
+We also refer to the JS script in the body:
+```
+<script src="/js/main.js"></script>
+```
+
 The \<section\> block contains the div blocks declared for the classes: 
 - carousel-wrapper
 - imgs
