@@ -39,7 +39,7 @@ The \<section\> block contains the div blocks declared for the classes:
 
 To add or remove more images in the HTML code, just repeat or delete the \<div class=img img\<number\>\> \</div\> block
 > [!WARNING]
-> The first **\<div class="img img0" id="lastclone"\>**  and the last **\<div class="img img\<number\>" id="firstclone"\>** blocks must be always present to make the carousel work correctly. Removing them will break the functionality.
+> The first **\<div class="img img0" id="lastclone"\>**  and the last **\<div class="img img\<number\>" id="firstclone"\>** blocks must be always present. Removing them will break the functionality.
 
 ```
  <!--Start images Carousel-->
@@ -112,7 +112,7 @@ If for example we modify the ".img" class block and set the min-width value to 3
 <img width="500" height="270" alt="image" src="https://github.com/user-attachments/assets/3258de2f-9c72-4a1f-ad42-a192fd41d4e1" />
 
 #### Images insertion
-We use the class name ".img\<number\>" to insert the images URLs pointing to the /img directory, where we stored the images. 
+We use the class ".img\<number\>" to insert the URLs of the images stored the /img directory. 
 > [!IMPORTANT]
 > Remember:
 > - The first image (img0) must be the same penultimum image;
@@ -163,8 +163,8 @@ For convenience, I enumerated the images names
 ```
 
 ### js/main.js
-All the images are now displayed horizontally (one next to the other) using FlexBox, and all images are styled to fit the width of the screen (100vw). 
-We will apply the function ***style.transform='translateX()*** to the images container (.imgs class) so this "array" of images will slide to the left and to the right when the arrows are clicked, decreasing or increasing its value by 100vw (the width of each image), showing the next or previous image. 
+All the images are now displayed horizontally (one next each other) using FlexBox, and all images are styled to fit the width of the screen (100vw).\
+The function ***style.transform='translateX()*** applied to the images container (.imgs class) will slide the carousel to the left and to the right when the arrows are clicked, decreasing or increasing its value by 100vw (the width of each image), showing the next or previous image. 
 
 We first instantiate the variables to gather the nodes we need from the document (index.php) and also, we instantiate the counter to 1
 
@@ -179,7 +179,7 @@ let getImgLength = getImg.length;
 let counter = 1;
 ```
 
-The carousel shall start from the 2nd image (Remember: the first image is a clone), therefore, in order to slide to the second image, we need to assign the value -100vw to the images container, so the 1st image clone will be out on the left of the viewport: 
+The carousel shall start from the 2nd image (Remember: the first image is a clone), therefore, in order to slide to the second image, we need to to set the value -100vw to the images container (getImgs.style.transform='translateX(-100vw)'), so the very 1st image clone will be out on the left of the viewport: 
 ```
 getImgs.style.transform='translateX(' + (-counter) + '00vw)';
 ```
@@ -207,12 +207,12 @@ let prev = function() {
 }
 ```
 
-- ***next()***: If the counter arrived to the last image, so to the clone of the 2nd image (getImgLenght variable returns the total amount of images), it doesn't do anything. It will be handled later.\
+- ***next()***: If the counter arrived to the last image, so to the clone of the 2nd image (getImgLenght variable returns the total amount of images), it doesn't do anything (return). It will be handled later.\
 Else:
   - it sets the transition to smoothen the slide effect of the carousel;
   - raises the counter by 1 (i.e. from 1 the counter becomes 2)
   - sets the transform.transitionX() of the container to (-counter + '00vw'), so the carousel slides to the next image (i.e. -200vw)
-- ***prev()***: If the counter arrived to the first image, so to the clone of the penultimate image (counter <= 0), it doesn't do anything. It will be handled later.\
+- ***prev()***: If the counter arrived to the very first image, so to the clone of the penultimate image (counter <= 0), it doesn't do anything. It will be handled later.\
 Else:
   - it sets the transition to smoothen the slide effect of the carousel
   - lower the counter by 1 (if counter is 2, it becomes 1)
@@ -248,13 +248,13 @@ getImgs.addEventListener("transitionend", function() {
 })
 ```
 Here's where the "lastclone" (img0) and "firstclone" (last img) come into play.\
-We add an event listener to the container that catches the "transition" function, hence when we run the next() and prev() functions.\
-We then run a function that: 
+We add an event listener to the container (getImgs) that catches the "transition" property applied (when we run the next() and prev() functions we set the getImgs.style.transition property).\
+The listener will trigger a function that does the following: 
 - if the current image id is "lastclone" (img0):
-  - removes the transition status;
+  - removes the transition status (getImgs.style.transition = "none";);
   - sets the counter to the penultiate image (getImgLenght -2)
   - sets the transform.translateX() to (-counter + '00vw'), in order to slide back again to the penultimate image
 - if the current image id is "firstclone" (last image of the carousel):
-  - removes the transition status;
+  - removes the transition status (getImgs.style.transition = "none";);
   - sets the counter to the 2nd image (getImgLenght - counter == 1)
   - sets the transform.translateX() to (-counter + '00vw'), in order to slide back again 2nd image (-100vw)
