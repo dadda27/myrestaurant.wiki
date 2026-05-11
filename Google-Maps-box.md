@@ -34,6 +34,6 @@ At the bottom of this same page, we created a script block that runs the JavaScr
       });
     }
   </script>
-  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVgcoPlpVCFMqY2QYVfJjJI-T9fzGH9VQ&callback=initMap">
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=<YOUR-GOOGLE-API-KEY>=initMap">
   </script>
 ```
